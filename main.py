@@ -3,6 +3,11 @@ from contextlib import asynccontextmanager
 
 from core.database import create_db
 from router.produto_router import router as produto_router
+from router.cliente_router import router as cliente_router
+
+from models.cliente import Cliente
+from models.produto import Produto
+from models.pedido import Pedido
 
 """
 @app.on_event("startup")
@@ -14,15 +19,22 @@ def on_startup():
 async def lifespan(app: FastAPI):
     # criar banco de dados ao inicializar
     create_db()
+
+    yield
+
     
-    
-app = FastAPI()
+app = FastAPI(lifespan=lifespan)
 
 
 app.include_router(
         produto_router,
         prefix = "/api"
         )
+
+app.include_router(
+    cliente_router,
+    prefix=("/api")
+)
 
 
 @app.get("/")

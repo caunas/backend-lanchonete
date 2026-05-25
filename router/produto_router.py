@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends
-from sqlmodel import Session, select
+from sqlmodel import Session
 from typing import List
 
 from models.produto import ProdutoCreate, ProdutoRead
