@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from core.database import create_db
 from router.produto_router import router as produto_router
 from router.cliente_router import router as cliente_router
+from router.pedido_router import router as pedido_router
 
 from models.cliente import Cliente
 from models.produto import Produto
@@ -33,7 +34,12 @@ app.include_router(
 
 app.include_router(
     cliente_router,
-    prefix=("/api")
+    prefix="/api"
+)
+
+app.include_router(
+    pedido_router,
+    prefix="/api"
 )
 
 
